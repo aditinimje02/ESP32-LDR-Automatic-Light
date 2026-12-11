@@ -1,0 +1,64 @@
+
+const int LDR_PIN = 34;
+const int LED_PIN = 2;
+
+const int DARK_THRESHOLD = 2000;
+
+// Two independent timers
+unsigned long previousSensorTime = 0;
+unsigned long previousPrintTime = 0;
+
+// Different time intervals
+const unsigned long sensorInterval = 500;
+const unsigned long printInterval = 2000;
+
+int lightValue = 0;
+bool ledState = false;
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+
+  unsigned long currentTime = millis();
+
+  // Task 1: Read sensor every 500 ms
+  if (currentTime - previousSensorTime >= sensorInterval) {
+
+    previousSensorTime = currentTime;
+
+    lightValue = analogRead(LDR_PIN);
+
+    if (lightValue > DARK_THRESHOLD) {
+      ledState = true;
+    }
+    else {
+      ledState = false;
+    }
+
+    digitalWrite(LED_PIN, ledState);
+  }
+
+  // Task 2: Print status every 2000 ms
+  if (currentTime - previousPrintTime >= printInterval) {
+
+    previousPrintTime = currentTime;
+
+    Serial.print("Light Value: ");
+    Serial.println(lightValue);
+
+    Serial.print("LED Status: ");
+
+    if (ledState) {
+      Serial.println("ON");
+    }
+    else {
+      Serial.println("OFF");
+    }
+
+    Serial.println("----------------");
+  }
+}
