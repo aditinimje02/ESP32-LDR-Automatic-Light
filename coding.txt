@@ -1,0 +1,35 @@
+
+const int LDR_PIN = 34;
+const int LED_PIN = 2;
+
+const int DARK_THRESHOLD = 2000;
+
+unsigned long previousTime = 0;
+const unsigned long interval = 1000;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+  unsigned long currentTime = millis();
+
+  if (currentTime - previousTime >= interval) {
+    previousTime = currentTime;
+
+    int lightValue = analogRead(LDR_PIN);
+
+    Serial.print("Light Value: ");
+    Serial.println(lightValue);
+
+    if (lightValue > DARK_THRESHOLD) {
+      digitalWrite(LED_PIN, HIGH);
+      Serial.println("Dark - LED ON");
+    }
+    else {
+      digitalWrite(LED_PIN, LOW);
+      Serial.println("Bright - LED OFF");
+    }
+  }
+}
