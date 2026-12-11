@@ -26,3 +26,20 @@ The ESP32 reads the sensor every 1 second using analogRead(). The LED responds a
 
 ## Result
 Successfully simulated an automatic light control system using ESP32 and an LDR sensor.
+
+## Level 2: Non-Blocking Programming
+
+### Objective
+To implement non-blocking timing using millis() in ESP32.
+
+### Working
+The ESP32 reads the LDR sensor every 500 milliseconds and updates the LED according to light intensity. It prints the sensor value and LED status every 2000 milliseconds.
+
+### Timer Used
+The millis() function is used to manage two independent time intervals.
+
+### Why Non-Blocking?
+The delay() function stops the execution of the loop temporarily. Using millis() allows multiple tasks to run at different time intervals without blocking the main loop.
+
+### Result
+Successfully implemented non-blocking sensor reading and LED control using ESP32.
